@@ -626,7 +626,9 @@ var LABELS = {
   title: "Title",
   layout: "Layout",
   freezer_entity: "Freezer sensor",
-  fridge_entity: "Fridge sensor"
+  fridge_entity: "Fridge sensor",
+  freezer_label: "Freezer label",
+  fridge_label: "Fridge label"
 };
 var HaFridgeCard = class extends i4 {
   static getConfigForm() {
@@ -663,7 +665,9 @@ var HaFridgeCard = class extends i4 {
               domain: "sensor"
             }
           }
-        }
+        },
+        { name: "freezer_label", selector: { text: {} } },
+        { name: "fridge_label", selector: { text: {} } }
       ],
       computeLabel: (schema) => LABELS[schema.name]
     };
@@ -713,8 +717,8 @@ var HaFridgeCard = class extends i4 {
               ${FRIDGE_SVGS[layout]}
 
               <div class="readings">
-                ${showFreezer ? this.renderReading("Freezer", "zone-freezer", zones.freezer, this._config.freezer_entity) : A}
-                ${showFridge ? this.renderReading("Fridge", "zone-fridge", zones.fridge, this._config.fridge_entity) : A}
+                ${showFreezer ? this.renderReading(this._config.freezer_label || "Freezer", "zone-freezer", zones.freezer, this._config.freezer_entity) : A}
+                ${showFridge ? this.renderReading(this._config.fridge_label || "Fridge", "zone-fridge", zones.fridge, this._config.fridge_entity) : A}
               </div>
             </div>
 

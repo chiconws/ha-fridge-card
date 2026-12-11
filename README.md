@@ -12,6 +12,7 @@ A Lovelace custom card for Home Assistant that shows freezer and fridge temperat
 - Multiple fridge layouts: `default`, `inverted`, `dual_door`, `side_by_side`, `freezer`
 - Visual editor support in Lovelace
 - Works with one or two sensors: `freezer_entity` and/or `fridge_entity`
+- Custom section labels (`freezer_label`, `fridge_label`), e.g. in your language
 - Clickable temperature readings that open the Home Assistant entity history/more-info dialog
 - Graceful fallback for missing, `unknown`, and `unavailable` entities
 - Installable from the Home Assistant Marketplace (or HACS on 2026.10 and older) as a custom `Dashboard` repository
@@ -82,6 +83,8 @@ fridge_entity: sensor.fridge_temperature
 | `fridge_entity` | No* | Entity ID for the fridge temperature sensor |
 | `title` | No | Card title. Default: `Fridge` |
 | `layout` | No | Fridge illustration layout. Options: `default`, `inverted`, `dual_door`, `side_by_side`, `freezer` |
+| `freezer_label` | No | Label above the freezer temperature. Default: `Freezer` |
+| `fridge_label` | No | Label above the fridge temperature. Default: `Fridge` |
 
 \* Configure at least one of `freezer_entity` or `fridge_entity`. When `layout: freezer`, `freezer_entity` is required.
 

@@ -16,6 +16,8 @@ interface CardConfig {
   layout?: Layout;
   freezer_entity?: string;
   fridge_entity?: string;
+  freezer_label?: string;
+  fridge_label?: string;
 }
 
 interface DisplayState {
@@ -105,7 +107,9 @@ const LABELS: Record<string, string> = {
   title: "Title",
   layout: "Layout",
   freezer_entity: "Freezer sensor",
-  fridge_entity: "Fridge sensor"
+  fridge_entity: "Fridge sensor",
+  freezer_label: "Freezer label",
+  fridge_label: "Fridge label"
 };
 class HaFridgeCard extends LitElement {
   static properties = {
@@ -150,7 +154,9 @@ class HaFridgeCard extends LitElement {
               domain: "sensor"
             }
           }
-        }
+        },
+        { name: "freezer_label", selector: { text: {} } },
+        { name: "fridge_label", selector: { text: {} } }
       ],
       computeLabel: (schema: { name: string }) => LABELS[schema.name]
     };
@@ -205,8 +211,8 @@ class HaFridgeCard extends LitElement {
               ${FRIDGE_SVGS[layout]}
 
               <div class="readings">
-                ${showFreezer ? this.renderReading("Freezer", "zone-freezer", zones.freezer, this._config.freezer_entity) : nothing}
-                ${showFridge ? this.renderReading("Fridge", "zone-fridge", zones.fridge!, this._config.fridge_entity) : nothing}
+                ${showFreezer ? this.renderReading(this._config.freezer_label || "Freezer", "zone-freezer", zones.freezer, this._config.freezer_entity) : nothing}
+                ${showFridge ? this.renderReading(this._config.fridge_label || "Fridge", "zone-fridge", zones.fridge!, this._config.fridge_entity) : nothing}
               </div>
             </div>
 
