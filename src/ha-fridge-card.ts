@@ -1,4 +1,4 @@
-import { LitElement, html, nothing, unsafeCSS } from "lit";
+import { LitElement, html, nothing, svg, unsafeCSS } from "lit";
 import styles from "./ha-fridge-card.css";
 
 type Layout = "default" | "freezer" | "inverted" | "dual_door" | "side_by_side";
@@ -13,9 +13,13 @@ interface Zone {
 interface CardConfig {
   type: string;
   title?: string;
+  show_title?: boolean;
+  show_dispenser?: boolean;
   layout?: Layout;
   freezer_entity?: string;
   fridge_entity?: string;
+  freezer_label?: string;
+  fridge_label?: string;
 }
 
 interface DisplayState {
@@ -101,11 +105,23 @@ const FRIDGE_SVGS = {
     </svg>
   `
 };
+// The 40x52 ice dispenser sits mid-door: x, y of its top-left corner, and the y the fridge
+// reading moves up to so the two don't overlap. Freezer-only units have none.
+const DISPENSERS: Partial<Record<Layout, { x: number; y: number; readingY?: number }>> = {
+  default: { x: 76, y: 232, readingY: 178 },
+  inverted: { x: 76, y: 116, readingY: 62 },
+  dual_door: { x: 32, y: 116, readingY: 62 },
+  side_by_side: { x: 120, y: 167 }
+};
 const LABELS: Record<string, string> = {
   title: "Title",
+  show_title: "Show title",
   layout: "Layout",
   freezer_entity: "Freezer sensor",
-  fridge_entity: "Fridge sensor"
+  fridge_entity: "Fridge sensor",
+  freezer_label: "Freezer label",
+  fridge_label: "Fridge label",
+  show_dispenser: "Show ice dispenser"
 };
 class HaFridgeCard extends LitElement {
   static properties = {
@@ -120,6 +136,7 @@ class HaFridgeCard extends LitElement {
     return {
       schema: [
         { name: "title", selector: { text: {} } },
+        { name: "show_title", selector: { boolean: {} } },
         {
           name: "layout",
           selector: {
@@ -150,7 +167,10 @@ class HaFridgeCard extends LitElement {
               domain: "sensor"
             }
           }
-        }
+        },
+        { name: "freezer_label", selector: { text: {} } },
+        { name: "fridge_label", selector: { text: {} } },
+        { name: "show_dispenser", selector: { boolean: {} } }
       ],
       computeLabel: (schema: { name: string }) => LABELS[schema.name]
     };
@@ -161,6 +181,7 @@ class HaFridgeCard extends LitElement {
       freezer_entity: "sensor.freezer_temperature",
       fridge_entity: "sensor.fridge_temperature",
       title: "Fridge",
+      show_title: true,
       layout: "default"
     };
   }
@@ -187,6 +208,8 @@ class HaFridgeCard extends LitElement {
     }
     const { layout } = this._config;
     const zones = LAYOUT_ZONES[layout];
+    const dispenser = this._config.show_dispenser ? DISPENSERS[layout] : undefined;
+    const fridgeZone = dispenser?.readingY && zones.fridge ? { ...zones.fridge, y: dispenser.readingY, height: 0 } : zones.fridge;
     // With a single entity configured, hide the other zone; with none, show both as placeholders.
     const showFridge = Boolean(zones.fridge) && Boolean(this._config.fridge_entity || !this._config.freezer_entity);
     const showFreezer = Boolean(this._config.freezer_entity || !this._config.fridge_entity) || !showFridge;
@@ -198,15 +221,16 @@ class HaFridgeCard extends LitElement {
     return html`
       <ha-card>
         <div class="card-shell">
-          <h3 class="title">${this._config.title}</h3>
+          ${this._config.show_title === false ? nothing : html`<h3 class="title">${this._config.title}</h3>`}
 
           <div class="fridge layout-${layout}" role="group" aria-label=${cardLabel}>
             <div class="fridge-photo-frame">
               ${FRIDGE_SVGS[layout]}
+              ${dispenser ? this.renderDispenser(dispenser) : nothing}
 
               <div class="readings">
-                ${showFreezer ? this.renderReading("Freezer", "zone-freezer", zones.freezer, this._config.freezer_entity) : nothing}
-                ${showFridge ? this.renderReading("Fridge", "zone-fridge", zones.fridge!, this._config.fridge_entity) : nothing}
+                ${showFreezer ? this.renderReading(this._config.freezer_label || "Freezer", "zone-freezer", zones.freezer, this._config.freezer_entity) : nothing}
+                ${showFridge ? this.renderReading(this._config.fridge_label || "Fridge", "zone-fridge", fridgeZone!, this._config.fridge_entity) : nothing}
               </div>
             </div>
 
@@ -217,6 +241,18 @@ class HaFridgeCard extends LitElement {
           </div>
         </div>
       </ha-card>
+    `;
+  }
+  renderDispenser({ x, y }: { x: number; y: number }) {
+    return html`
+      <svg class="dispenser" viewBox="0 0 192 387" aria-hidden="true">
+        ${svg`
+          <rect x=${x} y=${y} width="40" height="52" rx="4" fill="#D1D8E0" stroke="#B8C2CC" stroke-width="1" />
+          <rect x=${x + 4} y=${y + 4} width="32" height="20" rx="3" fill="#2C3440" />
+          <rect x=${x + 14} y=${y + 28} width="12" height="14" rx="2" fill="#8A949F" />
+          <rect x=${x + 10} y=${y + 44} width="20" height="5" rx="2" fill="#A6B0BB" />
+        `}
+      </svg>
     `;
   }
   renderReading(label: string, zoneClass: string, zone: Zone, entityId?: string) {
