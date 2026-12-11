@@ -83,6 +83,7 @@ fridge_entity: sensor.fridge_temperature
 | `fridge_entity` | No* | Entity ID for the fridge temperature sensor |
 | `title` | No | Card title. Default: `Fridge` |
 | `show_title` | No | Set to `false` to hide the title. Default: `true` |
+| `show_dispenser` | No | Set to `true` to draw an ice dispenser on the fridge door (all layouts except `freezer`). Default: `false` |
 | `layout` | No | Fridge illustration layout. Options: `default`, `inverted`, `dual_door`, `side_by_side`, `freezer` |
 | `freezer_label` | No | Label above the freezer temperature. Default: `Freezer` |
 | `fridge_label` | No | Label above the fridge temperature. Default: `Fridge` |
