@@ -13,6 +13,7 @@ interface Zone {
 interface CardConfig {
   type: string;
   title?: string;
+  show_title?: boolean;
   layout?: Layout;
   freezer_entity?: string;
   fridge_entity?: string;
@@ -105,6 +106,7 @@ const FRIDGE_SVGS = {
 };
 const LABELS: Record<string, string> = {
   title: "Title",
+  show_title: "Show title",
   layout: "Layout",
   freezer_entity: "Freezer sensor",
   fridge_entity: "Fridge sensor",
@@ -124,6 +126,7 @@ class HaFridgeCard extends LitElement {
     return {
       schema: [
         { name: "title", selector: { text: {} } },
+        { name: "show_title", selector: { boolean: {} } },
         {
           name: "layout",
           selector: {
@@ -167,6 +170,7 @@ class HaFridgeCard extends LitElement {
       freezer_entity: "sensor.freezer_temperature",
       fridge_entity: "sensor.fridge_temperature",
       title: "Fridge",
+      show_title: true,
       layout: "default"
     };
   }
@@ -204,7 +208,7 @@ class HaFridgeCard extends LitElement {
     return html`
       <ha-card>
         <div class="card-shell">
-          <h3 class="title">${this._config.title}</h3>
+          ${this._config.show_title === false ? nothing : html`<h3 class="title">${this._config.title}</h3>`}
 
           <div class="fridge layout-${layout}" role="group" aria-label=${cardLabel}>
             <div class="fridge-photo-frame">
