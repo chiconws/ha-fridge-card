@@ -643,7 +643,7 @@ var HaFridgeCard = class extends i4 {
     return {
       schema: [
         { name: "title", selector: { text: {} } },
-        { name: "show_title", selector: { boolean: {} } },
+        { name: "show_title", default: true, selector: { boolean: {} } },
         {
           name: "layout",
           selector: {

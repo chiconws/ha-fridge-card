@@ -36,9 +36,11 @@ If the resource is not added automatically, add it manually:
 ```yaml
 lovelace:
   resources:
-    - url: /local/community/ha-fridge-card/ha-fridge-card.js
+    - url: /local/community/ha-fridge-card/ha-fridge-card.js?v=1
       type: module
 ```
+
+Then restart Home Assistant and reload the browser. After each update, change the `v` value (for example to the new version) so browsers load the new file.
 
 ### Manual
 
@@ -49,9 +51,11 @@ lovelace:
 ```yaml
 lovelace:
   resources:
-    - url: /local/community/ha-fridge-card/ha-fridge-card.js
+    - url: /local/community/ha-fridge-card/ha-fridge-card.js?v=1
       type: module
 ```
+
+Then restart Home Assistant and reload the browser. After each update, change the `v` value (for example to the new version) so browsers load the new file.
 
 ## Usage
 
