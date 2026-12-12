@@ -542,7 +542,7 @@ o4?.({ LitElement: i4 });
 (s3.litElementVersions ?? (s3.litElementVersions = [])).push("4.2.2");
 
 // src/ha-fridge-card.css
-var ha_fridge_card_default = ":host {\n  display: block;\n}\n\nha-card {\n  position: relative;\n  overflow: hidden;\n  padding: 20px 18px 18px;\n}\n\n.card-shell {\n  display: grid;\n  gap: 18px;\n}\n\n.title {\n  margin: 0;\n  color: var(--primary-text-color);\n  font-size: 1rem;\n  font-weight: 600;\n  letter-spacing: 0.01em;\n  text-align: center;\n}\n\n.fridge {\n  position: relative;\n  width: min(100%, 192px);\n  margin-inline: auto;\n  container-type: inline-size;\n}\n\n.fridge-photo-frame {\n  position: relative;\n  width: 100%;\n  border-radius: 18px 18px 12px 12px;\n  overflow: hidden;\n  background: rgba(255, 255, 255, 0.92);\n  box-shadow:\n    0 12px 30px rgba(0, 0, 0, 0.16),\n    inset 0 0 0 1px rgba(116, 135, 158, 0.12);\n}\n\n.fridge-svg {\n  width: 100%;\n  height: auto;\n  display: block;\n}\n\n.readings {\n  position: absolute;\n  inset: 0;\n  pointer-events: none;\n}\n\n.reading {\n  position: absolute;\n  box-sizing: content-box;\n  width: 96px;\n  margin: 0;\n  border: 0;\n  font: inherit;\n  transform: translate(-50%, -50%);\n  display: grid;\n  justify-items: center;\n  gap: 6px;\n  padding: 8px 10px;\n  border-radius: 14px;\n  background: rgba(255, 255, 255, 0.55);\n  backdrop-filter: blur(4px);\n  -webkit-backdrop-filter: blur(4px);\n}\n\n.reading:enabled {\n  cursor: pointer;\n  pointer-events: auto;\n  transition:\n    transform 160ms ease,\n    box-shadow 160ms ease,\n    background 160ms ease;\n}\n\n.reading:enabled:hover {\n  transform: translate(-50%, -50%) translateY(-1px);\n  background: rgba(255, 255, 255, 0.68);\n  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);\n}\n\n.reading:enabled:focus-visible {\n  outline: none;\n  box-shadow:\n    0 0 0 2px rgba(var(--rgb-primary-color), 0.5),\n    0 8px 20px rgba(15, 23, 42, 0.12);\n}\n\n.section-label {\n  margin: 0;\n  color: rgba(19, 32, 48, 0.72);\n  font-size: 0.52rem;\n  font-weight: 600;\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.55);\n}\n\n.temperature {\n  display: inline-flex;\n  align-items: flex-start;\n  gap: 4px;\n  color: #102031;\n  font-size: clamp(1.45rem, 4vw, 1.95rem);\n  font-weight: 700;\n  line-height: 0.95;\n  letter-spacing: -0.03em;\n  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6);\n}\n\n.temperature.placeholder {\n  color: rgba(16, 32, 49, 0.42);\n}\n\n.unit {\n  color: rgba(16, 32, 49, 0.7);\n  font-size: 0.92rem;\n  font-weight: 600;\n  letter-spacing: 0;\n  transform: translateY(0.22rem);\n}\n\n.reading.zone-freezer .temperature {\n  color: #0f3f75;\n}\n\n.reading.zone-fridge .temperature {\n  color: #125b6d;\n}\n\n.feet {\n  display: flex;\n  justify-content: space-between;\n  padding: 0 12px;\n  margin-top: -2px;\n}\n\n.foot {\n  width: 20px;\n  height: 6px;\n  border-radius: 0 0 6px 6px;\n  background: linear-gradient(180deg, rgba(173, 182, 193, 0.98), rgba(120, 129, 140, 0.92));\n  box-shadow:\n    inset 0 1px 0 rgba(255, 255, 255, 0.55),\n    0 1px 2px rgba(0, 0, 0, 0.2);\n}\n\n.layout-side_by_side .reading {\n  /* each door is ~44% of the fridge; size readings from the fridge width, not the viewport */\n  width: 40cqw;\n  padding: 5px 2px;\n  gap: 3px;\n  border-radius: 12px;\n}\n\n.layout-side_by_side .section-label {\n  font-size: 0.46rem;\n  letter-spacing: 0.05em;\n}\n\n.layout-side_by_side .temperature {\n  gap: 2px;\n  font-size: 11cqw;\n}\n\n.layout-side_by_side .unit {\n  font-size: 5.5cqw;\n}\n\n@media (max-width: 420px) {\n  ha-card {\n    padding-inline: 14px;\n  }\n\n  .fridge {\n    width: min(100%, 176px);\n  }\n}\n";
+var ha_fridge_card_default = ":host {\n  display: block;\n}\n\nha-card {\n  position: relative;\n  overflow: hidden;\n  padding: 20px 18px 18px;\n}\n\n.card-shell {\n  display: grid;\n  gap: 18px;\n}\n\n.title {\n  margin: 0;\n  color: var(--primary-text-color);\n  font-size: 1rem;\n  font-weight: 600;\n  letter-spacing: 0.01em;\n  text-align: center;\n}\n\n.fridge {\n  position: relative;\n  width: min(100%, 192px);\n  margin-inline: auto;\n  container-type: inline-size;\n}\n\n.fridge-photo-frame {\n  position: relative;\n  width: 100%;\n  border-radius: 18px 18px 12px 12px;\n  overflow: hidden;\n  background: rgba(255, 255, 255, 0.92);\n  box-shadow:\n    0 12px 30px rgba(0, 0, 0, 0.16),\n    inset 0 0 0 1px rgba(116, 135, 158, 0.12);\n}\n\n.fridge-svg {\n  width: 100%;\n  height: auto;\n  display: block;\n}\n\n.dispenser {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n}\n\n.readings {\n  position: absolute;\n  inset: 0;\n  pointer-events: none;\n}\n\n.reading {\n  position: absolute;\n  box-sizing: content-box;\n  width: 96px;\n  margin: 0;\n  border: 0;\n  font: inherit;\n  transform: translate(-50%, -50%);\n  display: grid;\n  justify-items: center;\n  gap: 6px;\n  padding: 8px 10px;\n  border-radius: 14px;\n  background: rgba(255, 255, 255, 0.55);\n  backdrop-filter: blur(4px);\n  -webkit-backdrop-filter: blur(4px);\n}\n\n.reading:enabled {\n  cursor: pointer;\n  pointer-events: auto;\n  transition:\n    transform 160ms ease,\n    box-shadow 160ms ease,\n    background 160ms ease;\n}\n\n.reading:enabled:hover {\n  transform: translate(-50%, -50%) translateY(-1px);\n  background: rgba(255, 255, 255, 0.68);\n  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);\n}\n\n.reading:enabled:focus-visible {\n  outline: none;\n  box-shadow:\n    0 0 0 2px rgba(var(--rgb-primary-color), 0.5),\n    0 8px 20px rgba(15, 23, 42, 0.12);\n}\n\n.section-label {\n  margin: 0;\n  color: rgba(19, 32, 48, 0.72);\n  font-size: 0.52rem;\n  font-weight: 600;\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.55);\n}\n\n.temperature {\n  display: inline-flex;\n  align-items: flex-start;\n  gap: 4px;\n  color: #102031;\n  font-size: clamp(1.45rem, 4vw, 1.95rem);\n  font-weight: 700;\n  line-height: 0.95;\n  letter-spacing: -0.03em;\n  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6);\n}\n\n.temperature.placeholder {\n  color: rgba(16, 32, 49, 0.42);\n}\n\n.unit {\n  color: rgba(16, 32, 49, 0.7);\n  font-size: 0.92rem;\n  font-weight: 600;\n  letter-spacing: 0;\n  transform: translateY(0.22rem);\n}\n\n.reading.zone-freezer .temperature {\n  color: #0f3f75;\n}\n\n.reading.zone-fridge .temperature {\n  color: #125b6d;\n}\n\n.feet {\n  display: flex;\n  justify-content: space-between;\n  padding: 0 12px;\n  margin-top: -2px;\n}\n\n.foot {\n  width: 20px;\n  height: 6px;\n  border-radius: 0 0 6px 6px;\n  background: linear-gradient(180deg, rgba(173, 182, 193, 0.98), rgba(120, 129, 140, 0.92));\n  box-shadow:\n    inset 0 1px 0 rgba(255, 255, 255, 0.55),\n    0 1px 2px rgba(0, 0, 0, 0.2);\n}\n\n.layout-side_by_side .reading {\n  /* each door is ~44% of the fridge; size readings from the fridge width, not the viewport */\n  width: 40cqw;\n  padding: 5px 2px;\n  gap: 3px;\n  border-radius: 12px;\n}\n\n.layout-side_by_side .section-label {\n  font-size: 0.46rem;\n  letter-spacing: 0.05em;\n}\n\n.layout-side_by_side .temperature {\n  gap: 2px;\n  font-size: 11cqw;\n}\n\n.layout-side_by_side .unit {\n  font-size: 5.5cqw;\n}\n\n@media (max-width: 420px) {\n  ha-card {\n    padding-inline: 14px;\n  }\n\n  .fridge {\n    width: min(100%, 176px);\n  }\n}\n";
 
 // src/ha-fridge-card.ts
 var CARD_TYPE = "ha-fridge-card";
@@ -622,17 +622,28 @@ var FRIDGE_SVGS = {
     </svg>
   `
 };
+var DISPENSERS = {
+  default: { x: 76, y: 232, readingY: 178 },
+  inverted: { x: 76, y: 116, readingY: 62 },
+  dual_door: { x: 32, y: 116, readingY: 62 },
+  side_by_side: { x: 120, y: 167 }
+};
 var LABELS = {
   title: "Title",
+  show_title: "Show title",
   layout: "Layout",
   freezer_entity: "Freezer sensor",
-  fridge_entity: "Fridge sensor"
+  fridge_entity: "Fridge sensor",
+  freezer_label: "Freezer label",
+  fridge_label: "Fridge label",
+  show_dispenser: "Show ice dispenser"
 };
 var HaFridgeCard = class extends i4 {
   static getConfigForm() {
     return {
       schema: [
         { name: "title", selector: { text: {} } },
+        { name: "show_title", default: true, selector: { boolean: {} } },
         {
           name: "layout",
           selector: {
@@ -663,7 +674,10 @@ var HaFridgeCard = class extends i4 {
               domain: "sensor"
             }
           }
-        }
+        },
+        { name: "freezer_label", selector: { text: {} } },
+        { name: "fridge_label", selector: { text: {} } },
+        { name: "show_dispenser", selector: { boolean: {} } }
       ],
       computeLabel: (schema) => LABELS[schema.name]
     };
@@ -674,6 +688,7 @@ var HaFridgeCard = class extends i4 {
       freezer_entity: "sensor.freezer_temperature",
       fridge_entity: "sensor.fridge_temperature",
       title: "Fridge",
+      show_title: true,
       layout: "default"
     };
   }
@@ -700,21 +715,24 @@ var HaFridgeCard = class extends i4 {
     }
     const { layout } = this._config;
     const zones = LAYOUT_ZONES[layout];
+    const dispenser = this._config.show_dispenser ? DISPENSERS[layout] : void 0;
+    const fridgeZone = dispenser?.readingY && zones.fridge ? { ...zones.fridge, y: dispenser.readingY, height: 0 } : zones.fridge;
     const showFridge = Boolean(zones.fridge) && Boolean(this._config.fridge_entity || !this._config.freezer_entity);
     const showFreezer = Boolean(this._config.freezer_entity || !this._config.fridge_entity) || !showFridge;
     const cardLabel = !showFridge ? "Freezer temperature" : showFreezer ? "Fridge and freezer temperatures" : "Fridge temperature";
     return b2`
       <ha-card>
         <div class="card-shell">
-          <h3 class="title">${this._config.title}</h3>
+          ${this._config.show_title === false ? A : b2`<h3 class="title">${this._config.title}</h3>`}
 
           <div class="fridge layout-${layout}" role="group" aria-label=${cardLabel}>
             <div class="fridge-photo-frame">
               ${FRIDGE_SVGS[layout]}
+              ${dispenser ? this.renderDispenser(dispenser) : A}
 
               <div class="readings">
-                ${showFreezer ? this.renderReading("Freezer", "zone-freezer", zones.freezer, this._config.freezer_entity) : A}
-                ${showFridge ? this.renderReading("Fridge", "zone-fridge", zones.fridge, this._config.fridge_entity) : A}
+                ${showFreezer ? this.renderReading(this._config.freezer_label || "Freezer", "zone-freezer", zones.freezer, this._config.freezer_entity) : A}
+                ${showFridge ? this.renderReading(this._config.fridge_label || "Fridge", "zone-fridge", fridgeZone, this._config.fridge_entity) : A}
               </div>
             </div>
 
@@ -725,6 +743,18 @@ var HaFridgeCard = class extends i4 {
           </div>
         </div>
       </ha-card>
+    `;
+  }
+  renderDispenser({ x: x2, y: y3 }) {
+    return b2`
+      <svg class="dispenser" viewBox="0 0 192 387" aria-hidden="true">
+        ${w`
+          <rect x=${x2} y=${y3} width="40" height="52" rx="4" fill="#D1D8E0" stroke="#B8C2CC" stroke-width="1" />
+          <rect x=${x2 + 4} y=${y3 + 4} width="32" height="20" rx="3" fill="#2C3440" />
+          <rect x=${x2 + 14} y=${y3 + 28} width="12" height="14" rx="2" fill="#8A949F" />
+          <rect x=${x2 + 10} y=${y3 + 44} width="20" height="5" rx="2" fill="#A6B0BB" />
+        `}
+      </svg>
     `;
   }
   renderReading(label, zoneClass, zone, entityId) {
@@ -796,7 +826,7 @@ var customCards = window.customCards ?? (window.customCards = []);
 if (!customCards.some((card) => card.type === CARD_TYPE)) {
   customCards.push({
     type: CARD_TYPE,
-    name: "HA Fridge Card",
+    name: "Fridge Card",
     description: "Fridge and freezer temperatures with multiple fridge layout options.",
     preview: true
   });
